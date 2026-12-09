@@ -2,7 +2,10 @@
 
 {
   imports = [
+    ../../modules/common.nix
     ../../modules/disko.nix
+    ../../modules/pelican.nix
+    ../../modules/networking.nix
   ];
   networking.hostName = "oracle";
   networking.useDHCP = true;
