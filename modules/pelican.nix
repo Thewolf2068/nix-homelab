@@ -7,14 +7,14 @@
       domain = "https://pelican-panel.miquella.dev";
       port = 443;
       openFirewall = true;
-      secretEnvironmentFile = "/var/lib/pelican-secrets/pelican.env";
+      secretEnvironmentFile = "/var/lib/secrets/pelican-panel.env";
     };
 
     pelican-wings = {
       enable = true;
       domain = "pelican.miquella.dev";
 
-      openFirewall = false;
+      openFirewall = true;
 
       configuration = {
         remote = "https://pelican-panel.miquella.dev";
@@ -22,7 +22,7 @@
       };
 
       secretConfigurationFile =
-        "/var/lib/pelican-secrets/wings.yml";
+        "/var/lib/secrets/pelican-wings.yml";
     };
 
     caddy.virtualHosts."pelican.miquella.dev".extraConfig = ''

@@ -2,18 +2,22 @@
 
 {
   imports = [
+    ./hardware-configuration.nix
     ../../modules/common.nix
+    ../../modules/caddy.nix
     ../../modules/disko.nix
-    ../../modules/pelican.nix
+    ../../modules/packages.nix
     ../../modules/networking.nix
+    ../../modules/pelican.nix
+    ../../modules/romm.nix
   ];
   networking.hostName = "oracle";
   networking.useDHCP = true;
 
   # Oracle's UEFI NVRAM isn't reliable, so install GRUB to the removable path
-  boot.loader.grub = { enable = true; efiSupport = true; efiInstallAsRemovable = true; device = "nodev"; };
-  boot.loader.efi.canTouchEfiVariables = false;
-  boot.kernelParams = [ "console=ttyAMA0,115200" "console=tty1" ];  # OCI serial console, handy for recovery
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelParams = [ "net.ifnames=0" ];
 
   services.openssh = {
     enable = true;
@@ -31,5 +35,5 @@
 
   
 
-  system.stateVersion = "26.05";  # set to the release you're pinning
+  system.stateVersion = "26.11";  # set to the release you're pinning
 }
