@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   nixpkgs.config = {
     allowUnfree = true;
@@ -9,5 +9,12 @@
     git
     wget
     openssl
+    igir
+    mame-tools
+    tree
+    (pkgs.callPackage ./pkgs/rom-converto.nix { inherit inputs; })
+    dolphin-emu
+    xdg-utils
+    zellij
   ];
 }

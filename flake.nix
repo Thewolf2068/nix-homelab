@@ -10,6 +10,10 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rom-converto = {
+      url = "file+https://github.com/DevYukine/rom-converto/releases/download/v0.25.0/rom-converto-cli-linux-arm64-musl";
+      flake = false;
+    };
   };
   outputs = { nixpkgs, disko, agenix, ... }@inputs: {
     nixosConfigurations.oracle = nixpkgs.lib.nixosSystem {
