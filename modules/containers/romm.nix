@@ -51,7 +51,7 @@ in
   # --- containers ----------------------------------------------------------------
   virtualisation.oci-containers.containers = {
     romm-db = {
-      image = "docker.io/library/mariadb:11.8"; # LTS; pin the major so upgrades are deliberate
+      image = "docker.io/library/mariadb:11.8@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8"; # LTS; pin the major so upgrades are deliberate
       user = "${toString uid}:${toString gid}";
       environment = {
         MARIADB_DATABASE = "romm";
@@ -70,7 +70,7 @@ in
     };
 
     romm = {
-      image = "docker.io/rommapp/romm:5.5.2"; # check the latest tag and pin it
+      image = "docker.io/rommapp/romm:5.5.2@sha256:2a25d29b01e74189b6d64565a9a71ca4c5bd578a2acf45abdc13477599da7076"; # check the latest tag and pin it
       user = "${toString uid}:${toString gid}";
       dependsOn = [ "romm-db" ];
       environment = {
