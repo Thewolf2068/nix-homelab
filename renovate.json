@@ -24,12 +24,6 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/^flake\\.nix$/"],
-      "matchStrings": ["github:(?<depName>pacnpal/compressatorium)/(?<currentValue>v[0-9.]+)"],
-      "datasourceTemplate": "github-releases"
-    },
-    {
-      "customType": "regex",
       "managerFilePatterns": ["/^flake\\.nix$/", "/^modules/pkgs/rom-converto\\.nix$/"],
       "matchStrings": [
         "github\\.com/(?<depName>DevYukine/rom-converto)/releases/download/v(?<currentValue>[0-9.]+)/",
@@ -58,19 +52,19 @@
       "allowedVersions": "/^11\\.8$/"
     },
     {
-      "description": "Database migrations or source builds: merge by hand",
-      "matchPackageNames": ["docker.io/rommapp/romm", "docker.io/library/mariadb", "pacnpal/compressatorium"],
+      "description": "Database migrations: merge by hand",
+      "matchPackageNames": ["docker.io/rommapp/romm", "docker.io/library/mariadb"],
       "automerge": false
     },
     {
       "description": "Handled by the regex managers",
       "matchManagers": ["nix"],
-      "matchDepNames": ["compressatorium", "rom-converto"],
+      "matchDepNames": ["rom-converto"],
       "enabled": false
     },
     {
       "matchManagers": ["custom.regex"],
-      "matchDepNames": ["pacnpal/compressatorium", "DevYukine/rom-converto"],
+      "matchDepNames": ["DevYukine/rom-converto"],
       "postUpgradeTasks": {
         "commands": ["nix --extra-experimental-features 'nix-command flakes' flake lock"],
         "installTools": { "nix": {} },

@@ -17,7 +17,7 @@ Renovate (every 6h) -> PR -> Build (arm64) -> merge -> Deploy to `oracle`.
 
 ## Merge policy
 Automatic: flake.lock refresh (Mondays), minor/patch/digest updates.
-Manual: majors, RomM, MariaDB, Compressatorium.
+Manual: majors, RomM, MariaDB.
 
 ## Rollback
 `ssh root@<host> nixos-rebuild switch --rollback`, then revert the commit.

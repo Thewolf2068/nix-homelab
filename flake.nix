@@ -14,10 +14,6 @@
       url = "file+https://github.com/DevYukine/rom-converto/releases/download/v0.25.0/rom-converto-cli-linux-arm64-musl";
       flake = false;
     };
-    compressatorium = {
-      url = "github:pacnpal/compressatorium/v4.6.3";
-      flake = false;
-    };
   };
   outputs = { nixpkgs, disko, agenix, ... }@inputs: {
     nixosConfigurations.oracle = nixpkgs.lib.nixosSystem {

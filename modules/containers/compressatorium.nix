@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ config, ... }:
 
 let
   # Shared container uid/gid (same as romm).
@@ -12,10 +12,6 @@ let
 
   # Host port, loopback only. Reach it via ssh -L or Caddy later.
   hostPort = 8582;
-
-  # Source is pinned in flake.nix / flake.lock, so Renovate can bump it.
-  src = inputs.compressatorium;
-  image = "localhost/compressatorium:${src.shortRev}";
 in
 {
 
@@ -25,24 +21,8 @@ in
     "d ${inboxDir}    0775 ${toString uid} ${toString gid} -"
   ];
 
-  # Builds the image once per pinned revision.
-  systemd.services.build-compressatorium-image = {
-    description = "Build Compressatorium image from pinned source";
-    wants = [ "network-online.target" ];
-    after = [ "network-online.target" ];
-    path = [ config.virtualisation.podman.package ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      TimeoutStartSec = "1h";
-    };
-    script = ''
-      podman image exists ${image} || podman build -t ${image} ${src}
-    '';
-  };
-
   virtualisation.oci-containers.containers.compressatorium = {
-    inherit image;
+    image = "ghcr.io/pacnpal/compressatorium:4.6.3";
     environment = {
       PUID = toString uid;
       PGID = toString gid;
@@ -62,7 +42,7 @@ in
   };
 
   systemd.services.podman-compressatorium = {
-    requires = [ "podman-network-romm.service" "build-compressatorium-image.service" ];
-    after = [ "podman-network-romm.service" "build-compressatorium-image.service" ];
+    requires = [ "podman-network-romm.service" ];
+    after = [ "podman-network-romm.service" ];
   };
 }

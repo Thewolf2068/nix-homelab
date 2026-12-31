@@ -11,7 +11,6 @@ in
 {
   systemd.tmpfiles.rules = [
     "d ${dataDir}    0750 ${toString uid} ${toString gid} -"
-    "d ${libraryDir} 0755 ${toString uid} ${toString gid} -"
   ];
 
   virtualisation.oci-containers.containers = {

@@ -9,6 +9,7 @@
     host = u543033.your-storagebox.de
     user = u543033
     key_file = /root/.ssh/id_ed25519
+    shell_type = none
     '';
 
   fileSystems."/mnt" = {
