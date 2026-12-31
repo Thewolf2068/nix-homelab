@@ -11,7 +11,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rom-converto = {
-      url = "file+https://github.com/DevYukine/rom-converto/releases/download/v0.25.0/rom-converto-cli-linux-arm64-musl";
+      url = "file+https://github.com/DevYukine/rom-converto/releases/download/v0.29.0/rom-converto-cli-linux-arm64-musl";
       flake = false;
     };
   };
