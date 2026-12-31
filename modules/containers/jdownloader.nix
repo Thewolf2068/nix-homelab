@@ -23,7 +23,7 @@ in
   ];
 
   virtualisation.oci-containers.containers.jdownloader-2 = {
-    image = "docker.io/jlesage/jdownloader-2:v26.12.1";
+    image = "docker.io/jlesage/jdownloader-2:v26.12.2@sha256:77052c3f0523ca7f2401ba63761cb7cc12f4a9816a75af543f0f967af36523d2";
     environment = {
       USER_ID = toString uid;
       GROUP_ID = toString gid;
