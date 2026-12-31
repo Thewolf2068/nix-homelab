@@ -14,7 +14,7 @@ in
   ];
   virtualisation.oci-containers.containers = {
     sabnzbd = {
-      image = "lscr.io/linuxserver/sabnzbd:5.2.0-ls287@sha256:cdbf9cd78f076f619610afe6b426c8a56951d5f7d1a91a74aad9c4330ec9ac77";
+      image = "lscr.io/linuxserver/sabnzbd:5.2.1-ls291@sha256:dfadf85afbfbc13e93454e6f281cfdfc0ede61f91430274c095d35905862466b";
       ports = [ "127.0.0.1:${toString hostPort}:8080" ];
       environment = {
         PUID = "${toString uid}";

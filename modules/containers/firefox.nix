@@ -14,7 +14,7 @@ in
   ];
   virtualisation.oci-containers.containers = {
     firefox = {
-      image = "lscr.io/linuxserver/firefox:1162.0.1@sha256:f7726f3176001b7575c7b3999bd8d702bcfe7b0f8d43d2301c2754e8d6206675";
+      image = "lscr.io/linuxserver/firefox:1162.0.3@sha256:0626248255c667be6143ab19b2cc24a17b57cdc6603686025a2ea3e4b77690df";
       ports = [ 
         "127.0.0.1:${toString hostPort1}:3000"
         "127.0.0.1:${toString hostPort2}:3001"
