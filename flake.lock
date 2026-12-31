@@ -59,13 +59,13 @@
     "rom-converto": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-v09RN3Xkr3UIohQj6GycMnz5R+rkpfqtukqwedvM4lU=",
+        "narHash": "sha256-3Hj6YdlOigmQd0jLHcOO9jPcL6R0U5ckHr0PZXrpW1w=",
         "type": "file",
-        "url": "https://github.com/DevYukine/rom-converto/releases/download/v0.25.0/rom-converto-cli-linux-arm64-musl"
+        "url": "https://github.com/DevYukine/rom-converto/releases/download/v0.29.0/rom-converto-cli-linux-arm64-musl"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/DevYukine/rom-converto/releases/download/v0.25.0/rom-converto-cli-linux-arm64-musl"
+        "url": "https://github.com/DevYukine/rom-converto/releases/download/v0.29.0/rom-converto-cli-linux-arm64-musl"
       }
     },
     "root": {

@@ -2,7 +2,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "rom-converto";
-  version = "0.25.0"; # renovate: DevYukine/rom-converto
+  version = "0.29.0"; # renovate: DevYukine/rom-converto
 
   src = inputs.rom-converto;
 
