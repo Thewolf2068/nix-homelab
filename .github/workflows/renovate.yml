@@ -3,11 +3,16 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+  # Merge right after a green build instead of on the next schedule
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
 permissions:
   contents: read
 concurrency: renovate
 jobs:
   renovate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

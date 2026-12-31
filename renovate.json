@@ -75,7 +75,7 @@
     {
       "description": "One PR and one deploy for all non-major updates",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
-      "matchPackageNames": ["!docker.io/rommapp/romm", "!docker.io/library/mariadb"],
+      "matchPackageNames": ["!docker.io/rommapp/romm", "!docker.io/library/mariadb", "!DevYukine/rom-converto"],
       "groupName": "non-major updates",
       "automerge": true
     }
