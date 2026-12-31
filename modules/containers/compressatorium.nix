@@ -22,7 +22,7 @@ in
   ];
 
   virtualisation.oci-containers.containers.compressatorium = {
-    image = "ghcr.io/pacnpal/compressatorium:4.6.3";
+    image = "ghcr.io/pacnpal/compressatorium:4.6.3@sha256:7734716f253900c5a38a52c4ec373ccd4b95654c030f7a32ba59520fecb88c7c";
     environment = {
       PUID = toString uid;
       PGID = toString gid;
