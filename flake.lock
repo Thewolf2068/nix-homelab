@@ -20,6 +20,23 @@
         "type": "github"
       }
     },
+    "compressatorium": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798429436,
+        "narHash": "sha256-YySQUCqlgNe3DpqeusjbXYwlc8FoC6U8qtDVwm0k7N0=",
+        "owner": "pacnpal",
+        "repo": "compressatorium",
+        "rev": "a3ffe83998111e9668a95d3fa2972735f66ece6b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pacnpal",
+        "ref": "v4.6.3",
+        "repo": "compressatorium",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -71,6 +88,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "compressatorium": "compressatorium",
         "disko": "disko",
         "nixpkgs": "nixpkgs",
         "rom-converto": "rom-converto"

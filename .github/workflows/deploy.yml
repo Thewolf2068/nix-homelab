@@ -1,0 +1,40 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+    paths: ["flake.nix", "flake.lock", "hosts/**", "modules/**", "secrets/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-oracle
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04-arm
+    environment: production
+    env:
+      HOST: ${{ secrets.DEPLOY_HOST }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - name: Set up SSH
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/id_ed25519)
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Switch
+        run: >
+          nix shell --inputs-from . nixpkgs#nixos-rebuild -c
+          nixos-rebuild switch --flake .#oracle --no-update-lock-file
+          --target-host "root@$HOST" --build-host "root@$HOST"
+      - name: Check for failed units
+        run: |
+          sleep 90
+          failed=$(ssh "root@$HOST" systemctl --failed --no-legend --plain)
+          echo "$failed"
+          test -z "$failed"

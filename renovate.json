@@ -1,0 +1,82 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "timezone": "Europe/Berlin",
+  "platformAutomerge": false,
+  "prHourlyLimit": 0,
+  "nix": {
+    "enabled": true,
+    "lockFileMaintenance": {
+      "enabled": true,
+      "schedule": ["before 6am on monday"],
+      "automerge": true
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^modules/containers/.+\\.nix$/"],
+      "matchStrings": [
+        "image\\s*=\\s*\"(?<depName>[^\":@$]+):(?<currentValue>[^\"@$]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?\""
+      ],
+      "datasourceTemplate": "docker",
+      "autoReplaceStringTemplate": "image = \"{{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}\""
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^flake\\.nix$/"],
+      "matchStrings": ["github:(?<depName>pacnpal/compressatorium)/(?<currentValue>v[0-9.]+)"],
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^flake\\.nix$/", "/^modules/pkgs/rom-converto\\.nix$/"],
+      "matchStrings": [
+        "github\\.com/(?<depName>DevYukine/rom-converto)/releases/download/v(?<currentValue>[0-9.]+)/",
+        "version = \"(?<currentValue>[0-9.]+)\"; # renovate: (?<depName>\\S+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchDatasources": ["docker"],
+      "pinDigests": true
+    },
+    {
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
+    },
+    {
+      "matchPackageNames": ["lscr.io/linuxserver/sabnzbd"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$"
+    },
+    {
+      "description": "Stay on the MariaDB LTS line; digest rebuilds still flow",
+      "matchPackageNames": ["docker.io/library/mariadb"],
+      "allowedVersions": "/^11\\.8$/"
+    },
+    {
+      "description": "Database migrations or source builds: merge by hand",
+      "matchPackageNames": ["docker.io/rommapp/romm", "docker.io/library/mariadb", "pacnpal/compressatorium"],
+      "automerge": false
+    },
+    {
+      "description": "Handled by the regex managers",
+      "matchManagers": ["nix"],
+      "matchDepNames": ["compressatorium", "rom-converto"],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["custom.regex"],
+      "matchDepNames": ["pacnpal/compressatorium", "DevYukine/rom-converto"],
+      "postUpgradeTasks": {
+        "commands": ["nix --extra-experimental-features 'nix-command flakes' flake lock"],
+        "installTools": { "nix": {} },
+        "fileFilters": ["flake.lock"],
+        "executionMode": "branch"
+      }
+    }
+  ]
+}

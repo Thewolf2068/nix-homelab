@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, inputs, ... }:
 
 let
   # Shared container uid/gid (same as romm).
@@ -13,15 +13,9 @@ let
   # Host port, loopback only. Reach it via ssh -L or Caddy later.
   hostPort = 8582;
 
-  # Pinned upstream source for the build-from-source image.
-  rev = "098e2c357fed53c5827986fb607cd42ba2cdf237";
-  src = pkgs.fetchFromGitHub {
-    owner = "pacnpal";
-    repo = "compressatorium";
-    inherit rev;
-    hash = "sha256-ozHd4mtp4wP5YXJWexqIsBGVioEJb4bk3NYniHgcMBU="; # replace after the first attempt, see below
-  };
-  image = "localhost/compressatorium:${builtins.substring 0 7 rev}";
+  # Source is pinned in flake.nix / flake.lock, so Renovate can bump it.
+  src = inputs.compressatorium;
+  image = "localhost/compressatorium:${src.shortRev}";
 in
 {
 
