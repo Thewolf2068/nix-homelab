@@ -71,6 +71,13 @@
         "fileFilters": ["flake.lock"],
         "executionMode": "branch"
       }
+    },
+    {
+      "description": "One PR and one deploy for all non-major updates",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "matchPackageNames": ["!docker.io/rommapp/romm", "!docker.io/library/mariadb"],
+      "groupName": "non-major updates",
+      "automerge": true
     }
   ]
 }
