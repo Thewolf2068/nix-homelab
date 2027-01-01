@@ -15,7 +15,7 @@ in
 
   virtualisation.oci-containers.containers = {
     switch-library-manager-web = {
-      image = "docker.io/delfus77/switch-library-manager-web:2.0.68@sha256:57d46148f8d159ff1ea0cae3fe008fe5ab2fde016908475de810091ea080057f";
+      image = "docker.io/delfus77/switch-library-manager-web:2.0.69@sha256:d5f500da2a986d1d0c8049090b32b4e7030bcbe7ecaa9880f475fe87c7d9f55f";
       entrypoint = "/usr/local/bin/switch-library-manager-web";
       user = "${toString uid}:${toString gid}";
       extraOptions = [ "--no-healthcheck" ];
