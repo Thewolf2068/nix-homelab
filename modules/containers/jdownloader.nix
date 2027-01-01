@@ -32,6 +32,7 @@ in
       VPN_TYPE = "wireguard";
       SERVER_COUNTRIES = "Netherlands";
       TZ = "Europe/Berlin";
+      DNS_UPSTREAM_RESOLVER_TYPE = "plain";
     };
     environmentFiles = [ config.age.secrets."gluetun.env".path ];
 
