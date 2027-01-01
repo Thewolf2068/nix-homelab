@@ -26,7 +26,7 @@ in
   ];
 
   virtualisation.oci-containers.containers.gluetun = {
-    image = "docker.io/qmcgaw/gluetun:v3.41.4";
+    image = "docker.io/qmcgaw/gluetun:v3.41.4@sha256:b395fc6795b153dbbbee49e30a44b3684dc111e924d4ccdf0b48d9c42a40a3f6";
     environment = {
       VPN_SERVICE_PROVIDER = "protonvpn";
       VPN_TYPE = "wireguard";
