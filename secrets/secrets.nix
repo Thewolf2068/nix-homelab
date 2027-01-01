@@ -6,5 +6,6 @@ in {
   "romm-db.env.age".publicKeys = [me oracle];
   "jdownloader2.env.age".publicKeys = [me oracle];
   "compressatorium.env.age".publicKeys = [me oracle];
+  "gluetun.env.age".publicKeys = [me oracle];
 }
 

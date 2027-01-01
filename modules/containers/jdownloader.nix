@@ -16,11 +16,32 @@ let
 in
 {
   age.secrets."jdownloader2.env".file = ../../secrets/jdownloader2.env.age;
+  age.secrets."gluetun.env".file = ../../secrets/gluetun.env.age;
+
+  boot.kernelModules = [ "tun" ];
 
   systemd.tmpfiles.rules = [
     "d ${configDir}   0750 ${toString uid} ${toString gid} -"
     "d ${downloadDir} 0775 ${toString uid} ${toString gid} -"
   ];
+
+  virtualisation.oci-containers.containers.gluetun = {
+    image = "docker.io/qmcgaw/gluetun:v3.41.4";
+    environment = {
+      VPN_SERVICE_PROVIDER = "protonvpn";
+      VPN_TYPE = "wireguard";
+      SERVER_COUNTRIES = "Netherlands";
+      TZ = "Europe/Berlin";
+    };
+    environmentFiles = [ config.age.secrets."gluetun.env".path ];
+
+    # JDownloader shares this network namespace, so its port is published here.
+    ports = [ "127.0.0.1:${toString hostPort}:5800" ];
+    extraOptions = [
+      "--cap-add=NET_ADMIN"
+      "--device=/dev/net/tun"
+    ];
+  };
 
   virtualisation.oci-containers.containers.jdownloader-2 = {
     image = "docker.io/jlesage/jdownloader-2:v26.12.2@sha256:77052c3f0523ca7f2401ba63761cb7cc12f4a9816a75af543f0f967af36523d2";
@@ -33,7 +54,8 @@ in
     };
     environmentFiles = [ config.age.secrets."jdownloader2.env".path ];
 
-    ports = [ "127.0.0.1:${toString hostPort}:5800" ];
+    dependsOn = [ "gluetun" ];
+    extraOptions = [ "--network=container:gluetun" ];
     volumes = [
       "${configDir}:/config:rw"
       "${downloadDir}:/output:rw"
