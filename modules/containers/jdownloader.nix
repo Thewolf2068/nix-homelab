@@ -33,6 +33,7 @@ in
       SERVER_COUNTRIES = "Netherlands";
       TZ = "Europe/Berlin";
       DNS_UPSTREAM_RESOLVER_TYPE = "plain";
+      FREE_ONLY = "on";
     };
     environmentFiles = [ config.age.secrets."gluetun.env".path ];
 
